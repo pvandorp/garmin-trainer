@@ -18,11 +18,11 @@ Every number the Coach gives you carries its actual confidence: an indoor VO2Max
 
 This is a direct-source BMad module — no marketplace submission needed. Four steps, in order, the first time you set this up in a project:
 
-1. **Install the skill files.** From any project where you want to use it:
+1. **Install the skill files.** From any project where you want to use it, point `--custom-source` at the root of this repo (not the `skills` subfolder — bmad-method looks for `.claude-plugin/marketplace.json` at the repo root to discover the module):
    ```
-   npx bmad-method install --custom-source /path/to/this/repo/skills --tools claude-code --yes
+   npx bmad-method install --custom-source https://github.com/pvandorp/garmin-trainer --tools claude-code --yes
    ```
-   (or point `--custom-source` at a git URL if this repo is pushed somewhere).
+   (or a local path to this repo's root, e.g. `/path/to/this/repo`, if you're working from a clone).
 2. **Run the setup skill.** In that project, say "install gpc module" or "setup Garmin Personal Coach." This is what `gpc-setup` is for — it asks for your timezone, units, where the training log should live, and your max heart rate, writes that into the project's config, and registers all six capabilities so the help system knows about them. It never touches Garmin at all.
 3. **Garmin login (manual, once).** Run this yourself, directly in your own terminal — never through a conversation with the Coach:
    ```

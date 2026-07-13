@@ -1,0 +1,31 @@
+{
+  "name": "garmin-trainer",
+  "owner": {
+    "name": "Patriek van Dorp"
+  },
+  "description": "Garmin Personal Coach — a personal-trainer agent for Claude Code built around real Garmin Connect data.",
+  "license": "MIT",
+  "homepage": "https://github.com/pvandorp/garmin-trainer",
+  "repository": "https://github.com/pvandorp/garmin-trainer",
+  "keywords": ["bmad", "garmin", "fitness", "coaching", "agents"],
+  "plugins": [
+    {
+      "name": "gpc",
+      "source": "./",
+      "description": "A personal trainer grounded in real Garmin data -- honest check-ins, workout updates that reach the watch, no faked precision.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Patriek van Dorp"
+      },
+      "skills": [
+        "./skills/gpc-agent-coach",
+        "./skills/gpc-sync-garmin-data",
+        "./skills/gpc-parse-workout-notes",
+        "./skills/gpc-current-stats-snapshot",
+        "./skills/gpc-draft-workout-update",
+        "./skills/gpc-upload-workout",
+        "./skills/gpc-setup"
+      ]
+    }
+  ]
+}
