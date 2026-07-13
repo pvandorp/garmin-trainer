@@ -1,0 +1,37 @@
+code: gpc
+name: "Garmin Personal Coach"
+description: "A personal trainer grounded in real Garmin data -- honest check-ins, workout updates that reach the watch, no faked precision."
+module_version: 1.0.0
+default_selected: false
+module_greeting: >
+  Garmin Personal Coach is installed. One thing to do before your first real
+  check-in: run `uv run .claude/skills/gpc-sync-garmin-data/scripts/garmin_login.py --token-dir {project-root}/_bmad/memory/gpc-agent-coach/garmin-session`
+  yourself, directly in your own terminal -- that's the one time you'll enter
+  your Garmin password, and it's never done through a conversation with the
+  Coach. After that, just talk to your Coach whenever you're ready; that
+  first conversation is First Breath, where it introduces itself properly.
+
+agents:
+  - code: coach
+    name: ""
+    title: "Personal Trainer"
+    icon: "💪"
+    description: "A personal trainer grounded in real Garmin data -- honest check-ins, workout updates that reach the watch, no faked precision."
+
+timezone:
+  prompt: "What timezone should schedule-based checks (weekly training-gap detection, quarterly goal reconfirmation) use?"
+  default: "Europe/Amsterdam"
+
+units:
+  prompt: "Metric or imperial units for weight/distance/power?"
+  default: "metric"
+
+data_folder:
+  prompt: "Where should the human-readable training log, profile, and stats live in this repo?"
+  default: "data"
+
+hr_max_bpm:
+  prompt: "What's your known or estimated max heart rate? Used to estimate indoor VO2Max from your elliptical workouts."
+  default: ""
+  required: true
+  user_setting: true

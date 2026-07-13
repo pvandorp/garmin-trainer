@@ -1,0 +1,190 @@
+<title>Forge Report — Garmin Personal Trainer Agent</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --panel: #ffffff;
+    --ink: #24211c;
+    --sub: #5b564c;
+    --accent: #8a1f1f;
+    --accent-ink: #fdebeb;
+    --line: #e3ddd0;
+    --lock: #1f5d3a;
+    --crack: #8a5a1f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16140f;
+      --panel: #201d17;
+      --ink: #ece7dc;
+      --sub: #b8ae9c;
+      --accent: #d9534f;
+      --accent-ink: #2a1414;
+      --line: #3a352a;
+      --lock: #5fbd8a;
+      --crack: #d9a441;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16140f; --panel: #201d17; --ink: #ece7dc; --sub: #b8ae9c;
+    --accent: #d9534f; --accent-ink: #2a1414; --line: #3a352a; --lock: #5fbd8a; --crack: #d9a441;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f5f0; --panel: #ffffff; --ink: #24211c; --sub: #5b564c;
+    --accent: #8a1f1f; --accent-ink: #fdebeb; --line: #e3ddd0; --lock: #1f5d3a; --crack: #8a5a1f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 840px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  header.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .subtitle { color: var(--sub); font-size: 0.95rem; margin: 0; }
+  .seal { flex-shrink: 0; }
+  section { margin-bottom: 2.25rem; }
+  h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sub);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .card p { margin: 0; }
+  .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+  }
+  .tag.lock { background: color-mix(in srgb, var(--lock) 18%, transparent); color: var(--lock); }
+  .tag.crack { background: color-mix(in srgb, var(--crack) 18%, transparent); color: var(--crack); }
+  .personas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .persona {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
+  }
+  .persona b { margin-right: 0.3rem; }
+  .persona .role { color: var(--sub); font-size: 0.78rem; }
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--sub);
+    font-size: 0.82rem;
+  }
+  code {
+    background: color-mix(in srgb, var(--line) 55%, transparent);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Garmin Personal Trainer Agent</h1>
+      <p class="subtitle">Forge session · consolidated 2026-07-13</p>
+    </div>
+    <div class="seal">
+      <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="rough"><feTurbulence baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+        </defs>
+        <circle cx="60" cy="60" r="54" fill="var(--accent)" filter="url(#rough)"/>
+        <circle cx="60" cy="60" r="54" fill="none" stroke="var(--accent-ink)" stroke-width="1.5" opacity="0.5"/>
+        <path id="seal-arc" d="M 18 60 A 42 42 0 1 1 102 60" fill="none"/>
+        <text font-size="9.5" fill="var(--accent-ink)" font-family="Georgia, serif" letter-spacing="2">
+          <textPath href="#seal-arc" startOffset="8%">HARDENED · FORGED IDEA</textPath>
+        </text>
+        <text x="60" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="var(--accent-ink)" font-family="Georgia, serif">HARDENED</text>
+        <text x="60" y="72" text-anchor="middle" font-size="9" fill="var(--accent-ink)" font-family="Georgia, serif" opacity="0.85">READY TO BUILD</text>
+      </svg>
+    </div>
+  </header>
+
+  <section>
+    <h2>Outcome</h2>
+    <div class="card">
+      <p>The idea held up, sharper than it started. The riskiest assumption — that the unofficial Garmin Connect route is "a bit flaky" — turned out to be a real, dated event (a March 2026 industry-wide breakage), which reframed the whole auth strategy: stop automating login, keep the human-in-the-loop step that already survives. Several other assumptions (VO2Max-from-notes, readiness signals, storage) were tested against the user's actual equipment, gym, and physiology rather than accepted at face value, and each resolved into a concrete, buildable decision. Nothing was killed. This is ready to hand to <code>bmad-module-builder</code> as an agent + five workflows.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Locked decisions</h2>
+    <div class="card"><span class="tag lock">Lock</span>Never automate the Garmin login. Human logs in manually (rare); agent persists and reuses the session/token via <code>python-garminconnect</code>. Token expiry fails loudly, reported next conversation — no proactive nagging.</div>
+    <div class="card"><span class="tag lock">Lock</span>VO2Max is hybrid: Garmin's own structured metric outdoors, manual note-derived estimate indoors (elliptical isn't a connected sensor at Basic-Fit NL). Shorthand: <code>HI:152W REC:82W DIST:3km</code>. HR comes from Garmin directly — no need to log it.</div>
+    <div class="card"><span class="tag lock">Lock</span>Equipment-name mapping and lap-vs-rep-counter step style: reverse-engineered from the user's existing live Garmin workouts at build time, not designed from scratch — the old setup already got this right.</div>
+    <div class="card"><span class="tag lock">Lock</span>Goals persist with a "last confirmed" date. Re-confirm quarterly, on target-date/hit-or-miss events, or when a full week passes with zero workouts logged.</div>
+    <div class="card"><span class="tag lock">Lock</span>Tone: illness/injury/family-emergency/travel are never challenged. Everything else is — firm and honest about the pattern, always paired with concrete tips to overcome that specific barrier.</div>
+    <div class="card"><span class="tag lock">Lock</span>Progress/hold/deload driven by Garmin's Training Status, Recovery Time, and Body Battery — explicitly not VO2max trend, which is unreliable for this user (knee, no outdoor bike).</div>
+    <div class="card"><span class="tag lock">Lock</span>Storage: human-readable log/stats/rationale as markdown in the repo; session tokens, equipment lookup, and Garmin-upload payloads as agent-internal JSON/YAML.</div>
+  </section>
+
+  <section>
+    <h2>Ruled out</h2>
+    <div class="card"><p><b>Official Garmin Training API</b> — partner/B2B-only program; individual developer access requests get rejected. Not a real option for a personal project.</p></div>
+    <div class="card"><p><b>Blanket distrust of Garmin's computed metrics</b> — considered dropping Garmin's own VO2max/readiness numbers entirely in favor of custom formulas, but that would've rebuilt (worse) what Garmin's Firstbeat engine already does well for outdoor activity and standard readiness metrics.</p></div>
+  </section>
+
+  <section>
+    <h2>Weak points that survived scrutiny</h2>
+    <div class="card"><span class="tag crack">Crack</span>The indoor VO2Max estimate, even from a validated 4x4 protocol, is a trend proxy from an ad hoc formula — not a lab-grade number. Left as an open decision for build time whether to caveat it in the UI or add a real periodic submax test.</div>
+    <div class="card"><span class="tag crack">Crack</span>Body Battery/Recovery Time/Training Status partly depend on overnight sleep data the user won't always provide (doesn't like sleeping with the watch). The agent must recognize incomplete data and lower its confidence accordingly — flagged as a build requirement, not fully specified how the confidence discount works.</div>
+    <div class="card"><span class="tag crack">Crack</span>Weather's actual influence on recommendations was named as a requirement at the very start but never pinned down in this session — open for the build phase.</div>
+  </section>
+
+  <section>
+    <h2>Personas in the room</h2>
+    <div class="personas">
+      <span class="persona">🏗️ <b>Winston</b><span class="role">Architect</span></span>
+      <span class="persona">👤 <b>Priya</b><span class="role">generated · SRE, vendor-outage scars</span></span>
+      <span class="persona">📏 <b>Level</b><span class="role">Claim Checker</span></span>
+      <span class="persona">👤 <b>Dr. Osei</b><span class="role">generated · exercise physiologist</span></span>
+      <span class="persona">🎯 <b>Yui</b><span class="role">Craftsman</span></span>
+      <span class="persona">🚢 <b>Dana</b><span class="role">The Pragmatist</span></span>
+      <span class="persona">🎨 <b>Sally</b><span class="role">UX Designer</span></span>
+      <span class="persona">📋 <b>John</b><span class="role">Product Manager</span></span>
+      <span class="persona">😤 <b>Grumbal</b><span class="role">The Adversary</span></span>
+      <span class="persona">👤 <b>Coach Renata</b><span class="role">generated · strength &amp; conditioning coach</span></span>
+    </div>
+  </section>
+
+  <footer>
+    Session workspace: <code>_bmad-output/forge/garmin-personal-trainer/</code> · Feeds into <code>bmad-module-builder</code>.
+  </footer>
+</div>

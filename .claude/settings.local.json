@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 test_garmin_login.py)",
+      "Bash(python3 skills/gpc-agent-coach/scripts/init-sanctum.py /private/tmp/claude-501/-Users-patriek-Code-garmin-trainer/c76639f4-5736-494d-ad98-5b607f1d4683/scratchpad/sanctum-test skills/gpc-agent-coach)",
+      "Bash(python3 /Users/patriek/Code/garmin-trainer/skills/gpc-agent-coach/scripts/tests/test_init-sanctum.py)",
+      "Bash(python3 /Users/patriek/Code/garmin-trainer/.claude/skills/bmad-module-builder/scripts/validate-module.py --help)"
+    ]
+  }
+}

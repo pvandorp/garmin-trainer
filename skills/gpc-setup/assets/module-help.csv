@@ -1,0 +1,7 @@
+module,skill,display-name,menu-code,description,action,args,phase,preceded-by,followed-by,required,output-location,outputs
+gpc,gpc-agent-coach,Talk to your Coach,CO,Personal-trainer conversation grounded in your real Garmin data,chat,,anytime,,,false,,conversational check-in
+gpc,gpc-sync-garmin-data,Sync Garmin Data,SY,Pull latest activity/health data into the training log,sync,,anytime,,gpc-parse-workout-notes:parse,false,data_folder,training-log.md updated
+gpc,gpc-parse-workout-notes,Parse Workout Notes,PN,Estimate indoor VO2Max from elliptical workout notes,parse,,anytime,gpc-sync-garmin-data:sync,gpc-current-stats-snapshot:snapshot,false,data_folder,indoor VO2Max estimate added to training-log.md
+gpc,gpc-current-stats-snapshot,Show Current Stats,ST,Current-stats snapshot and trend dashboard,snapshot,,anytime,gpc-parse-workout-notes:parse,,false,data_folder,current-stats.md and dashboard.html
+gpc,gpc-draft-workout-update,Draft Workout Update,DW,Build a Garmin-schema workout payload from a coaching decision,draft,,anytime,,gpc-upload-workout:upload,false,data_folder,staged workout payload and markdown draft
+gpc,gpc-upload-workout,Upload Workout,UP,Push a staged workout to Garmin Connect and schedule it,upload,,anytime,gpc-draft-workout-update:draft,,false,,workout live on Garmin Connect

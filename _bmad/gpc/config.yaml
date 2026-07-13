@@ -1,0 +1,5 @@
+# GPC (Garmin Personal Coach) module configuration
+data_folder: data
+timezone: Europe/Amsterdam
+units: metric
+hr_max_bpm: 172

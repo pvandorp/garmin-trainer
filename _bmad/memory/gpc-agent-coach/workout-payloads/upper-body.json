@@ -1,0 +1,595 @@
+{
+  "workoutName": "Upper Body",
+  "description": "Chest press, Pec fly, Lat pulldown, Shoulder press, Seated row, Lateral raise, Rear delt fly, Bicep curl, Tricep extension",
+  "sportType": {
+    "sportTypeKey": "strength_training"
+  },
+  "workoutSegments": [
+    {
+      "segmentOrder": 1,
+      "sportType": {
+        "sportTypeKey": "strength_training"
+      },
+      "workoutSteps": [
+        {
+          "type": "ExecutableStepDTO",
+          "stepId": 1,
+          "stepOrder": 1,
+          "stepType": {
+            "stepTypeKey": "warmup"
+          },
+          "childStepId": null,
+          "description": "Matrix E50 Elliptical - 5 min. Easy pace to warm up.",
+          "endCondition": {
+            "conditionTypeKey": "time"
+          },
+          "endConditionValue": 300.0,
+          "targetType": {
+            "workoutTargetTypeKey": "no.target"
+          },
+          "category": "ELLIPTICAL",
+          "exerciseName": "ELLIPTICAL"
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 2,
+          "stepOrder": 2,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 1,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 3,
+              "stepOrder": 3,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 1,
+              "description": "Matrix G7-S11 Converging Chest Press - 3x12 @ 34kg. Progressed from 32kg -- controlled tempo, 2s push, 2s return. Don't lock elbows.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "SUSPENSION",
+              "exerciseName": "CHEST_PRESS",
+              "weightValue": 34,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 4,
+              "stepOrder": 4,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 1,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 5,
+          "stepOrder": 5,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 2,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 6,
+              "stepOrder": 6,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 2,
+              "description": "Matrix G7-S22 Pec Fly - 3x12 @ 32kg. Full stretch, squeeze at the centre.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "FLYE",
+              "exerciseName": null,
+              "weightValue": 32,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 7,
+              "stepOrder": 7,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 2,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 8,
+          "stepOrder": 8,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 3,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 9,
+              "stepOrder": 9,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 3,
+              "description": "Matrix G7-S33 Lat Pulldown - 3x12 @ 32kg. Pull to upper chest, squeeze shoulder blades.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "PULL_UP",
+              "exerciseName": "LAT_PULLDOWN",
+              "weightValue": 32,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 10,
+              "stepOrder": 10,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 3,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 11,
+          "stepOrder": 11,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 4,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 12,
+              "stepOrder": 12,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 4,
+              "description": "Matrix G7-S23 Shoulder Press - 3x15 @ 18kg. Consistently doing 15 reps. When 15 reps feel easy, go to 20kg.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 15.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "SHOULDER_PRESS",
+              "exerciseName": null,
+              "weightValue": 18,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 13,
+              "stepOrder": 13,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 4,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 14,
+          "stepOrder": 14,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 5,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 15,
+              "stepOrder": 15,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 5,
+              "description": "Matrix G7-S34 Seated Row - 3x12 @ 27kg. Pull elbows past torso, squeeze between shoulder blades.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "ROW",
+              "exerciseName": "ROW",
+              "weightValue": 27,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 16,
+              "stepOrder": 16,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 5,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 17,
+          "stepOrder": 17,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 6,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 18,
+              "stepOrder": 18,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 6,
+              "description": "Matrix G7-S24 Lateral Raise - 3x12 @ 6kg. Control over load -- shoulders are fatigued here.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "LATERAL_RAISE",
+              "exerciseName": null,
+              "weightValue": 6,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 19,
+              "stepOrder": 19,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 6,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 20,
+          "stepOrder": 20,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 7,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 21,
+              "stepOrder": 21,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 7,
+              "description": "Matrix G7-S35 Rear Delt Fly - 3x12 @ 32kg. Squeeze at the back, slow return.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "FLYE",
+              "exerciseName": null,
+              "weightValue": 32,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 22,
+              "stepOrder": 22,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 7,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 23,
+          "stepOrder": 23,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 8,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 24,
+              "stepOrder": 24,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 8,
+              "description": "Matrix G7-S40 Bicep Curl - 3x12 @ 14kg. Full extension, controlled curl. Don't swing.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "CURL",
+              "exerciseName": null,
+              "weightValue": 14,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 25,
+              "stepOrder": 25,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 8,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "RepeatGroupDTO",
+          "stepId": 26,
+          "stepOrder": 26,
+          "stepType": {
+            "stepTypeKey": "repeat"
+          },
+          "childStepId": 9,
+          "numberOfIterations": 3,
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 27,
+              "stepOrder": 27,
+              "stepType": {
+                "stepTypeKey": "interval"
+              },
+              "childStepId": 9,
+              "description": "Matrix G7-S42 Tricep Extension - 3x12 @ 32kg. Push to full extension, slow return.",
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 12.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": "TRICEPS_EXTENSION",
+              "exerciseName": null,
+              "weightValue": 32,
+              "weightUnit": {
+                "unitKey": "kilogram"
+              }
+            },
+            {
+              "type": "ExecutableStepDTO",
+              "stepId": 28,
+              "stepOrder": 28,
+              "stepType": {
+                "stepTypeKey": "rest"
+              },
+              "childStepId": 9,
+              "description": null,
+              "endCondition": {
+                "conditionTypeKey": "lap.button"
+              },
+              "endConditionValue": 10.0,
+              "targetType": {
+                "workoutTargetTypeKey": "no.target"
+              },
+              "category": null,
+              "exerciseName": null
+            }
+          ],
+          "endCondition": {
+            "conditionTypeKey": "iterations"
+          },
+          "endConditionValue": 3.0,
+          "skipLastRestStep": false,
+          "smartRepeat": false
+        },
+        {
+          "type": "ExecutableStepDTO",
+          "stepId": 29,
+          "stepOrder": 29,
+          "stepType": {
+            "stepTypeKey": "cooldown"
+          },
+          "childStepId": null,
+          "description": "Mat area - 5 min. Chest, shoulders, upper back focus.",
+          "endCondition": {
+            "conditionTypeKey": "time"
+          },
+          "endConditionValue": 300.0,
+          "targetType": {
+            "workoutTargetTypeKey": "no.target"
+          },
+          "category": "WARM_UP",
+          "exerciseName": "STRETCH_90_90"
+        }
+      ]
+    }
+  ]
+}

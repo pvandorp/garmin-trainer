@@ -1,0 +1,277 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Training Dashboard</title>
+<style>
+.viz-root { --surface-1: #fcfcfb; --page: #f9f9f7; --text-primary: #0b0b0b; --text-secondary: #52514e;
+  --text-muted: #898781; --grid: #e1e0d9; --series-blue: #2a78d6; --series-aqua: #1baf7a; }
+@media (prefers-color-scheme: dark) {
+  .viz-root { --surface-1: #1a1a19; --page: #0d0d0d; --text-primary: #ffffff; --text-secondary: #c3c2b7;
+    --text-muted: #898781; --grid: #2c2c2a; --series-blue: #3987e5; --series-aqua: #199e70; }
+}
+.viz-root { background: var(--page); color: var(--text-primary); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+.viz-root h1 { font-size: 20px; margin: 0 0 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.filter-row { display: flex; gap: 6px; }
+.filter-btn { font: inherit; font-size: 13px; border: none; background: var(--surface-1); color: var(--text-secondary);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.filter-btn.active { background: var(--series-blue); color: #ffffff; font-weight: 600; }
+.kpi-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.tile { background: var(--surface-1); border-radius: 10px; padding: 14px 18px; min-width: 160px; flex: 1; }
+.tile-label { font-size: 12px; color: var(--text-secondary); }
+.tile-value { font-size: 28px; font-weight: 600; margin-top: 4px; }
+.tile-note { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.chart-card { background: var(--surface-1); border-radius: 10px; padding: 12px; margin-bottom: 16px; overflow-x: auto; }
+.chart-svg { width: 100%; height: auto; min-width: 480px; }
+.chart-title { font-size: 13px; fill: var(--text-secondary); font-weight: 600; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.axis-line { stroke: var(--grid); stroke-width: 1; }
+.axis-label, .legend-label { font-size: 10px; fill: var(--text-muted); }
+.end-label { font-size: 11px; fill: var(--text-secondary); font-weight: 600; }
+.chart-empty { padding: 40px; text-align: center; color: var(--text-muted); }
+.line-blue { fill: none; stroke: var(--series-blue); stroke-width: 2; }
+.line-aqua { fill: none; stroke: var(--series-aqua); stroke-width: 2; }
+.dot-blue { fill: var(--series-blue); stroke: var(--surface-1); stroke-width: 2; }
+.dot-aqua { fill: var(--series-aqua); stroke: var(--surface-1); stroke-width: 2; }
+.bar-blue { fill: var(--series-blue); }
+</style></head>
+<body class="viz-root">
+<h1>Training Dashboard
+<span class="filter-row">
+<button class="filter-btn" data-days="1">1D</button>
+<button class="filter-btn" data-days="7">7D</button>
+<button class="filter-btn" data-days="28">4W</button>
+</span>
+</h1>
+<div class="kpi-row"><div class="tile"><div class="tile-label">Weight</div><div class="tile-value">86.0 kg</div><div class="tile-note">as of 2026-06-01</div></div><div class="tile"><div class="tile-label">VO2Max (outdoor)</div><div class="tile-value">38.0</div><div class="tile-note">as of 2026-05-30</div></div><div class="tile"><div class="tile-label">VO2Max (indoor, est.)</div><div class="tile-value">31.0</div><div class="tile-note">trend estimate</div></div><span id="windowed-tiles" class="kpi-row" style="margin:0;padding:0;flex:1 1 100%;display:contents;"></span></div>
+<div class="chart-card"><div id="weight-chart"></div></div>
+<div class="chart-card"><div id="vo2-chart"></div></div>
+<div class="chart-card"><div id="sleep-chart"></div></div>
+<div class="chart-card"><div id="frequency-chart"></div></div>
+<script type="application/json" id="records-data">[{"date": "2026-04-14", "weight_kg": null, "sleep_hours": 5.6, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-15", "weight_kg": null, "sleep_hours": 6.9, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-16", "weight_kg": null, "sleep_hours": 6.8, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-04-17", "weight_kg": null, "sleep_hours": 7.0, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-18", "weight_kg": null, "sleep_hours": 8.5, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-04-19", "weight_kg": null, "sleep_hours": 9.8, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-20", "weight_kg": 87.2, "sleep_hours": 8.4, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-04-21", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-22", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-23", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-24", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-25", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-26", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-27", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-28", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-29", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-04-30", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 37.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-01", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-02", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-03", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-04", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-05", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-06", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-07", "weight_kg": null, "sleep_hours": 5.9, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-08", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-09", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-10", "weight_kg": null, "sleep_hours": 9.6, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-11", "weight_kg": 87.0, "sleep_hours": 7.2, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-12", "weight_kg": null, "sleep_hours": 6.9, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-13", "weight_kg": null, "sleep_hours": 6.7, "vo2max_outdoor": 38.0, "vo2max_indoor": 32.6, "has_activity": true}, {"date": "2026-05-14", "weight_kg": null, "sleep_hours": 8.6, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-15", "weight_kg": null, "sleep_hours": 6.4, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-16", "weight_kg": null, "sleep_hours": 8.9, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-17", "weight_kg": null, "sleep_hours": 9.8, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-18", "weight_kg": null, "sleep_hours": 5.9, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-19", "weight_kg": 86.9, "sleep_hours": 6.6, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-20", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-21", "weight_kg": null, "sleep_hours": 6.8, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-22", "weight_kg": null, "sleep_hours": 7.1, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-23", "weight_kg": null, "sleep_hours": 7.8, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-24", "weight_kg": null, "sleep_hours": 9.9, "vo2max_outdoor": 38.0, "vo2max_indoor": 32.7, "has_activity": true}, {"date": "2026-05-25", "weight_kg": 86.6, "sleep_hours": 8.3, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-26", "weight_kg": null, "sleep_hours": 6.4, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-27", "weight_kg": null, "sleep_hours": 8.0, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-28", "weight_kg": null, "sleep_hours": 8.3, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-29", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-05-30", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": 38.0, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-05-31", "weight_kg": null, "sleep_hours": 9.4, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-01", "weight_kg": 86.0, "sleep_hours": 6.2, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-02", "weight_kg": null, "sleep_hours": 7.0, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-03", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-04", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-05", "weight_kg": null, "sleep_hours": 6.9, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-06", "weight_kg": null, "sleep_hours": 8.4, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-07", "weight_kg": null, "sleep_hours": 8.3, "vo2max_outdoor": null, "vo2max_indoor": 31.0, "has_activity": true}, {"date": "2026-06-08", "weight_kg": null, "sleep_hours": 6.7, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-09", "weight_kg": null, "sleep_hours": 6.4, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-10", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-11", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-12", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-13", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-14", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-15", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-16", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-17", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-18", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-19", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-20", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": true}, {"date": "2026-06-21", "weight_kg": null, "sleep_hours": 7.6, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-22", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-23", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-24", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-25", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-26", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-27", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-28", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-29", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-06-30", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-01", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-02", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-03", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-04", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-05", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-06", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-07", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-08", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-09", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-10", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-11", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-12", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}, {"date": "2026-07-13", "weight_kg": null, "sleep_hours": null, "vo2max_outdoor": null, "vo2max_indoor": null, "has_activity": false}]</script>
+<script>// Client-side rendering engine for the training dashboard. Pure functions at
+// the top (filtering, stats, SVG builders) are exported for Node-based unit
+// tests; the DOM-wiring block at the bottom only runs inside a real browser.
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function filterByWindow(records, days) {
+  if (!records.length) return [];
+  const lastDate = new Date(`${records[records.length - 1].date}T00:00:00`);
+  const cutoff = new Date(lastDate);
+  cutoff.setDate(cutoff.getDate() - (days - 1));
+  return records.filter((r) => new Date(`${r.date}T00:00:00`) >= cutoff);
+}
+
+function sleepCompleteness(records) {
+  const tracked = records.filter((r) => r.sleep_hours !== null && r.sleep_hours !== undefined).length;
+  return { tracked, total: records.length };
+}
+
+function trainingFrequency(records) {
+  return records.filter((r) => r.has_activity).length;
+}
+
+function seriesFor(records, key) {
+  return records.filter((r) => r[key] !== null && r[key] !== undefined).map((r) => [r.date, r[key]]);
+}
+
+// Garmin reports "most recent known value" on every day queried, not a fresh
+// reading -- e.g. outdoor VO2Max repeats the same number for weeks. Plotting
+// every repeat clutters the chart with non-events and hides the real jumps.
+// Collapse consecutive identical values down to the point where each value
+// first appears.
+function dedupeConsecutive(points) {
+  const out = [];
+  for (const [d, v] of points) {
+    if (out.length === 0 || out[out.length - 1][1] !== v) out.push([d, v]);
+  }
+  return out;
+}
+
+function dailyBars(records) {
+  return records.map((r) => [r.date, r.has_activity ? 1 : 0]);
+}
+
+function scale(value, domainMin, domainMax, rangeMin, rangeMax) {
+  if (domainMax === domainMin) return (rangeMin + rangeMax) / 2;
+  return rangeMin + ((value - domainMin) / (domainMax - domainMin)) * (rangeMax - rangeMin);
+}
+
+function dayOffset(dateStr, minDateStr) {
+  return (new Date(`${dateStr}T00:00:00`) - new Date(`${minDateStr}T00:00:00`)) / DAY_MS;
+}
+
+function formatDateShort(dateStr) {
+  return dateStr.slice(5); // "YYYY-MM-DD" -> "MM-DD"
+}
+
+function addDays(dateStr, days) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+// domain: {minDate, maxDate} (YYYY-MM-DD) -- the full window being displayed,
+// NOT just the dates that happen to have a value. This is what keeps sparse
+// series (a weigh-in every couple of weeks) honestly spaced in real time
+// instead of evenly smeared across the chart width.
+function buildLineChartSVG(title, series, domain, width = 640, height = 220) {
+  const padLeft = 44, padRight = 16, padTop = 28, padBottom = 40;
+  const plotW = width - padLeft - padRight, plotH = height - padTop - padBottom;
+
+  const allPoints = series.flatMap((s) => s.points);
+  if (!allPoints.length) return `<div class="chart-empty">${title}: no data in this window</div>`;
+
+  const maxOffset = Math.max(dayOffset(domain.maxDate, domain.minDate), 1);
+  const values = allPoints.map((p) => p[1]);
+  let yMin = Math.min(...values), yMax = Math.max(...values);
+  if (yMin === yMax) { yMin -= 1; yMax += 1; }
+  const yPad = (yMax - yMin) * 0.1;
+  yMin -= yPad; yMax += yPad;
+
+  const xOf = (d) => scale(dayOffset(d, domain.minDate), 0, maxOffset, padLeft, padLeft + plotW);
+  const yOf = (v) => scale(v, yMin, yMax, padTop + plotH, padTop);
+  const baselineY = padTop + plotH;
+
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="chart-svg" role="img" aria-label="${title}">`;
+  svg += `<text x="${padLeft}" y="16" class="chart-title">${title}</text>`;
+
+  const gridLines = 4;
+  for (let i = 0; i <= gridLines; i++) {
+    const yVal = yMin + ((yMax - yMin) * i) / gridLines;
+    const yPx = yOf(yVal);
+    svg += `<line x1="${padLeft}" y1="${yPx.toFixed(1)}" x2="${width - padRight}" y2="${yPx.toFixed(1)}" class="gridline"/>`;
+    svg += `<text x="${padLeft - 6}" y="${(yPx + 3).toFixed(1)}" class="axis-label" text-anchor="end">${yVal.toFixed(0)}</text>`;
+  }
+
+  svg += `<line x1="${padLeft}" y1="${baselineY}" x2="${width - padRight}" y2="${baselineY}" class="axis-line"/>`;
+  const dateTickCount = Math.min(5, Math.max(2, Math.round(maxOffset) + 1));
+  for (let i = 0; i < dateTickCount; i++) {
+    const frac = dateTickCount === 1 ? 0 : i / (dateTickCount - 1);
+    const tickDate = addDays(domain.minDate, Math.round(maxOffset * frac));
+    const tickX = xOf(tickDate);
+    svg += `<text x="${tickX.toFixed(1)}" y="${baselineY + 16}" class="axis-label" text-anchor="middle">${formatDateShort(tickDate)}</text>`;
+  }
+
+  for (const s of series) {
+    const pts = [...s.points].sort();
+    if (!pts.length) continue;
+    const path = pts.map(([d, v]) => `${xOf(d).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+    svg += `<polyline points="${path}" class="line-${s.colorSlot}"/>`;
+    for (const [d, v] of pts) {
+      svg += `<circle cx="${xOf(d).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="4" class="dot-${s.colorSlot}"><title>${d}: ${v}</title></circle>`;
+    }
+    const [lastD, lastV] = pts[pts.length - 1];
+    svg += `<text x="${(xOf(lastD) + 8).toFixed(1)}" y="${(yOf(lastV) + 4).toFixed(1)}" class="end-label end-label-${s.colorSlot}">${lastV}</text>`;
+  }
+
+  if (series.length > 1) {
+    const legendY = height - 8;
+    let legendX = padLeft;
+    for (const s of series) {
+      svg += `<circle cx="${legendX}" cy="${legendY}" r="4" class="dot-${s.colorSlot}"/>`;
+      svg += `<text x="${legendX + 10}" y="${legendY + 4}" class="legend-label">${s.name}</text>`;
+      legendX += 16 + s.name.length * 7 + 20;
+    }
+  }
+
+  svg += "</svg>";
+  return svg;
+}
+
+function buildBarChartSVG(title, bars, width = 640, height = 220) {
+  const padLeft = 44, padRight = 16, padTop = 32, padBottom = 40;
+  const plotW = width - padLeft - padRight, plotH = height - padTop - padBottom;
+  if (!bars.length) return `<div class="chart-empty">${title}: no data in this window</div>`;
+
+  const maxCount = Math.max(...bars.map(([, c]) => c), 1);
+  const slotW = plotW / bars.length;
+  const barW = Math.min(24, slotW * 0.6);
+  const baselineY = padTop + plotH;
+
+  let svg = `<svg viewBox="0 0 ${width} ${height}" class="chart-svg" role="img" aria-label="${title}">`;
+  svg += `<text x="${padLeft}" y="16" class="chart-title">${title}</text>`;
+  svg += `<line x1="${padLeft}" y1="${baselineY}" x2="${width - padRight}" y2="${baselineY}" class="axis-line"/>`;
+
+  // Each bar's exact count rides the hover tooltip, not an inline label --
+  // this chart is a per-day 0/1 indicator, so a "1" printed above every
+  // active bar is a number on every point (the anti-pattern this project's
+  // dataviz guidance calls out), not a value worth reading at a glance.
+  bars.forEach(([label, count], i) => {
+    const cx = padLeft + slotW * (i + 0.5);
+    const barH = maxCount ? (count / maxCount) * plotH : 0;
+    const y = baselineY - barH;
+    svg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="4" class="bar-blue"><title>${label}: ${count}</title></rect>`;
+  });
+
+  const tickCount = Math.min(bars.length, 6);
+  for (let i = 0; i < tickCount; i++) {
+    const barIndex = tickCount === 1 ? 0 : Math.round((i / (tickCount - 1)) * (bars.length - 1));
+    const cx = padLeft + slotW * (barIndex + 0.5);
+    svg += `<text x="${cx.toFixed(1)}" y="${baselineY + 16}" class="axis-label" text-anchor="middle">${formatDateShort(bars[barIndex][0])}</text>`;
+  }
+
+  svg += "</svg>";
+  return svg;
+}
+
+function renderTile(label, value, note = "") {
+  const noteHtml = note ? `<div class="tile-note">${note}</div>` : "";
+  return `<div class="tile"><div class="tile-label">${label}</div><div class="tile-value">${value}</div>${noteHtml}</div>`;
+}
+
+function renderWindow(allRecords, days) {
+  const windowed = filterByWindow(allRecords, days);
+  const sleep = sleepCompleteness(windowed);
+  const freq = trainingFrequency(windowed);
+  const domain = windowed.length
+    ? { minDate: windowed[0].date, maxDate: windowed[windowed.length - 1].date }
+    : { minDate: "2026-01-01", maxDate: "2026-01-01" };
+
+  const tiles =
+    renderTile("Training frequency", `${freq}/${windowed.length} days`, `in the last ${days} day${days === 1 ? "" : "s"}`) +
+    renderTile("Sleep data", `${sleep.tracked}/${sleep.total} nights`, "lower-confidence readiness on untracked nights");
+
+  const weightChart = buildLineChartSVG("Weight (kg)", [{ name: "Weight", colorSlot: "blue", points: seriesFor(windowed, "weight_kg") }], domain);
+  const vo2Chart = buildLineChartSVG("VO2Max", [
+    { name: "Outdoor (measured)", colorSlot: "blue", points: dedupeConsecutive(seriesFor(windowed, "vo2max_outdoor")) },
+    { name: "Indoor (estimated)", colorSlot: "aqua", points: seriesFor(windowed, "vo2max_indoor") },
+  ], domain);
+  const sleepChart = buildLineChartSVG("Sleep (hours/night)", [{ name: "Sleep", colorSlot: "blue", points: seriesFor(windowed, "sleep_hours") }], domain);
+  const frequencyChart = buildBarChartSVG("Training days", dailyBars(windowed));
+
+  return { tiles, weightChart, vo2Chart, sleepChart, frequencyChart };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    filterByWindow, sleepCompleteness, trainingFrequency, seriesFor, dedupeConsecutive, dailyBars,
+    buildLineChartSVG, buildBarChartSVG, renderTile, renderWindow,
+  };
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", () => {
+    const dataEl = document.getElementById("records-data");
+    const allRecords = JSON.parse(dataEl.textContent);
+    const windowedTiles = document.getElementById("windowed-tiles");
+    const weightChartEl = document.getElementById("weight-chart");
+    const vo2ChartEl = document.getElementById("vo2-chart");
+    const sleepChartEl = document.getElementById("sleep-chart");
+    const frequencyChartEl = document.getElementById("frequency-chart");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    function apply(days) {
+      const result = renderWindow(allRecords, days);
+      windowedTiles.innerHTML = result.tiles;
+      weightChartEl.innerHTML = result.weightChart;
+      vo2ChartEl.innerHTML = result.vo2Chart;
+      sleepChartEl.innerHTML = result.sleepChart;
+      frequencyChartEl.innerHTML = result.frequencyChart;
+      buttons.forEach((b) => { b.classList.toggle("active", Number(b.dataset.days) === days); });
+    }
+
+    buttons.forEach((b) => { b.addEventListener("click", () => apply(Number(b.dataset.days))); });
+    apply(7);
+  });
+}
+</script>
+</body></html>

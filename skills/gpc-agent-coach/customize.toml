@@ -1,0 +1,18 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Agent customization surface for gpc-agent-coach.
+# Team overrides:     {project-root}/_bmad/custom/gpc-agent-coach.toml
+# Personal overrides: {project-root}/_bmad/custom/gpc-agent-coach.user.toml
+
+[agent]
+
+# --- Metadata (install-time roster contract) ---
+# Consumed by module.yaml:agents[] and `[agents.<code>]` in central config.
+
+code = "coach"
+name = ""
+title = "Personal Trainer"
+icon = "💪"
+description = "A personal trainer grounded in real Garmin data -- honest check-ins, workout updates that reach the watch, no faked precision."
+agent_type = "memory"   # stateless | memory | autonomous
+
