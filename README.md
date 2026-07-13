@@ -14,24 +14,22 @@ A personal-trainer agent for Claude Code, built around a Garmin Fenix 6 Pro X an
 
 Every number the Coach gives you carries its actual confidence: an indoor VO2Max estimate is always labeled as a trend, not a lab result; a readiness signal is flagged as lower-confidence on a night your watch wasn't worn. Encouragement isn't empty — a missed week gets a straightforward, non-judgmental read plus a concrete idea for getting back on track, never a lecture and never a shrug.
 
-## Install
+## Install and first-time setup
 
-This is a direct-source BMad module — no marketplace submission needed. From any project where you want to use it:
+This is a direct-source BMad module — no marketplace submission needed. Four steps, in order, the first time you set this up in a project:
 
-```
-npx bmad-method install --custom-source /path/to/this/repo/skills --tools claude-code --yes
-```
-
-(or point `--custom-source` at a git URL if this repo is pushed somewhere). Then, in that project, say "install gpc module" or "setup Garmin Personal Coach" to run the setup skill — it asks for your timezone, units, where the training log should live, and your max heart rate, then registers all six capabilities.
-
-## First-time setup
-
-1. **Garmin login** — run this yourself, directly in your own terminal (never through a conversation with the Coach):
+1. **Install the skill files.** From any project where you want to use it:
+   ```
+   npx bmad-method install --custom-source /path/to/this/repo/skills --tools claude-code --yes
+   ```
+   (or point `--custom-source` at a git URL if this repo is pushed somewhere).
+2. **Run the setup skill.** In that project, say "install gpc module" or "setup Garmin Personal Coach." This is what `gpc-setup` is for — it asks for your timezone, units, where the training log should live, and your max heart rate, writes that into the project's config, and registers all six capabilities so the help system knows about them. It never touches Garmin at all.
+3. **Garmin login (manual, once).** Run this yourself, directly in your own terminal — never through a conversation with the Coach:
    ```
    uv run .claude/skills/gpc-sync-garmin-data/scripts/garmin_login.py --token-dir <project-root>/_bmad/memory/gpc-agent-coach/garmin-session
    ```
    This is the only time you'll type your Garmin password — the session is cached from then on.
-2. **Talk to your Coach** — that first conversation is First Breath: it introduces itself, learns your goal, your physical constraints, your food preferences, and how firm you want it to be about missed workouts.
+4. **Talk to your Coach.** That first conversation is First Breath: it introduces itself, learns your goal, your physical constraints, your food preferences, and how firm you want it to be about missed workouts.
 
 ## What's under the hood
 
